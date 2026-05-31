@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="750" prefWidth="950" spacing="10"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.lab3.Controller.Controller">
+
+    <padding>
+        <Insets bottom="10" left="10" right="10" top="10" />
+    </padding>
+
+    <!-- Панель инструментов -->
+    <VBox spacing="8" VBox.vgrow="NEVER">
+
+        <HBox alignment="CENTER" spacing="8">
+            <Button fx:id="btnOpenDirectory" onAction="#handleOpenDirectory" text="Открыть папку"/>
+            <Separator orientation="VERTICAL" prefHeight="25"/>
+            <Button fx:id="btnFirst" onAction="#handleFirst" text="&lt;&lt;"/>
+            <Button fx:id="btnPrevious" onAction="#handlePrevious" text="&lt;"/>
+            <Button fx:id="btnNext" onAction="#handleNext" text="&gt;"/>
+            <Button fx:id="btnLast" onAction="#handleLast" text="&gt;&gt;"/>
+            <Separator orientation="VERTICAL" prefHeight="25"/>
+            <Button fx:id="btnMetadata" onAction="#handleShowMetadata" text="Информация"/>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="10">
+            <Label text="Масштаб:" style="-fx-font-weight: bold;"/>
+            <Button fx:id="btnZoomOut" onAction="#handleZoomOut" text="−" minWidth="30"/>
+            <Slider fx:id="zoomSlider" min="0.25" max="4.0" value="1.0"
+                    prefWidth="200" blockIncrement="0.25"
+                    showTickLabels="true" showTickMarks="true"
+                    majorTickUnit="0.75" minorTickCount="2"/>
+            <Button fx:id="btnZoomIn" onAction="#handleZoomIn" text="+" minWidth="30"/>
+            <Button fx:id="btnZoomReset" onAction="#handleZoomReset" text="100%"/>
+            <Label fx:id="zoomLabel" text="100%" minWidth="50"
+                   style="-fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+        </HBox>
+    </VBox>
+
+    <!-- ✅ ScrollPane с правильными настройками -->
+    <ScrollPane fx:id="imageScrollPane"
+                fitToWidth="false"
+                fitToHeight="false"
+                hbarPolicy="AS_NEEDED"
+                vbarPolicy="AS_NEEDED"
+                style="-fx-background-color: #f0f0f0; -fx-border-color: #ccc; -fx-border-radius: 4;"
+                VBox.vgrow="ALWAYS">
+        <ImageView fx:id="imageView"
+                   preserveRatio="true"
+                   smooth="true"
+                   cache="true"/>
+    </ScrollPane>
+
+    <VBox alignment="CENTER" spacing="4" VBox.vgrow="NEVER">
+        <Label fx:id="fileNameLabel" alignment="CENTER" maxWidth="Infinity"
+               style="-fx-font-weight: bold; -fx-font-size: 14px;"
+               text="Нет изображения" wrapText="true"/>
+        <Label fx:id="positionLabel" style="-fx-text-fill: #666; -fx-font-size: 12px;"
+               text="0 / 0"/>
+    </VBox>
+
+</VBox>
